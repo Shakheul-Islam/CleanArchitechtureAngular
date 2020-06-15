@@ -1,0 +1,26 @@
+<!-- Start wrapper-->
+<div id="wrapper" [ngClass]="{ toggled: toggled }">
+  <app-sidebar></app-sidebar>
+  <app-header
+    (notifySidebarToggledEvent)="menuToggleState($event)"
+  ></app-header>
+  <div class="clearfix"></div>
+  <div class="content-wrapper">
+    <div class="container-fluid">
+      <app-breadcrumb></app-breadcrumb>
+      <!--Start Dashboard Content-->
+      <router-outlet></router-outlet>
+      <!--End Dashboard Content-->
+    </div>
+    <!-- End container-fluid-->
+  </div>
+  <!--End content-wrapper-->
+  <!--Start Back To Top Button-->
+  <a href="javaScript:void();" class="back-to-top"
+    ><i class="fa fa-angle-double-up"></i>
+  </a>
+  <!--End Back To Top Button-->
+  <app-footer></app-footer>
+  <app-right-sidebar></app-right-sidebar>
+</div>
+<!--End wrapper-->

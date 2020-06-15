@@ -1,0 +1,79 @@
+import { Component, OnInit, Output, EventEmitter, Inject, HostListener, ViewChild, ElementRef, Renderer2 } from '@angular/core';
+import { WINDOW } from '../../common/windowshelper/windows.service';
+
+
+
+@Component({
+  selector: 'app-header',
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.css']
+})
+export class HeaderComponent implements OnInit {
+ public collapseSidebar: boolean = false;
+ public userinfostate: boolean = false;
+ public NotificationCollapsedState: boolean = false;
+ public mailCollapsedState: boolean = false;
+ public screenWidth: any;
+
+ @ViewChild('userButton') userButton: ElementRef;
+ @ViewChild('notButton') notButton: ElementRef;
+ @ViewChild('emailButton') emailButton: ElementRef;
+
+ @Output() notifySidebarToggledEvent: EventEmitter<boolean> = new EventEmitter<boolean>();
+ 
+  constructor(@Inject(WINDOW) private window,
+  private renderer: Renderer2) {
+    this.onResize();
+    if (this.screenWidth < 768) {
+      this.collapseSidebar = true;
+    }
+    else{
+      this.collapseSidebar = false;
+    }
+
+    this.renderer.listen('window', 'click', (e: Event) => {
+      if (!this.notButton.nativeElement.contains(e.target) && !this.userButton.nativeElement.contains(e.target) && !this.emailButton.nativeElement.contains(e.target)) {
+        this.userinfostate = false;
+        this.NotificationCollapsedState = false;
+        this.mailCollapsedState = false;
+      }
+    });
+
+   }
+
+  ngOnInit(): void {
+  }
+
+  toggleSidebar(){
+    this.collapseSidebar = !this.collapseSidebar;
+    this.notifySidebarToggledEvent.emit(this.collapseSidebar);
+  }
+
+  collapseUserInfo() {
+    this.userinfostate = !this.userinfostate;
+    this.NotificationCollapsedState = false;
+    this.mailCollapsedState = false;
+  }
+
+  notificationCollapsed() {
+    this.NotificationCollapsedState = !this.NotificationCollapsedState;
+    this.userinfostate = false;
+    this.mailCollapsedState = false;
+  }
+  mailCollapsed() {
+    this.mailCollapsedState = !this.mailCollapsedState;
+    this.userinfostate = false;
+    this.NotificationCollapsedState = false;
+  }
+
+  logOut(){
+
+  }
+  
+  // Windows width
+  @HostListener('window:resize', ['$event'])
+  onResize(event?) {
+    this.screenWidth = window.innerWidth;
+    console.log(this.screenWidth);
+  }
+}

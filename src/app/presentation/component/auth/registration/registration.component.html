@@ -1,0 +1,238 @@
+<div id="wrapper">
+    <div
+      class="card card-authentication1 mx-auto my-5"
+      *ngIf="!this.authService.loggedIn()"
+    >
+      <div class="card-body">
+        <div class="card-content p-2">
+          <div class="text-center">
+            <img src="assets/images/logo-icon.png" alt="logo icon" />
+          </div>
+          <div class="card-title text-uppercase text-center py-3">Sign In</div>
+          <form
+            [formGroup]="registerForm"
+            (ngSubmit)="register()"
+            class="form-horizontal auth-form"
+            novalidate=""
+            autocomplete="off"
+          >
+            <div class="form-group">
+              <label for="firstName" class="sr-only">First Name</label>
+              <div class="position-relative has-icon-right">
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  formControlName="firstName"
+                  class="form-control input-shadow"
+                  placeholder="Enter First Name"
+                  aria-invalid="false"
+                  [ngClass]="{ 'is-invalid': submitted && fval.firstName.errors }"
+                />
+                <div class="form-control-position">
+                  <i class="icon-user"></i>
+                </div>
+                <div
+                  *ngIf="submitted && fval.userName.errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="fval.userName.errors.required">
+                    User Name is required and must be a valid name
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+                <label for="lastName" class="sr-only">Last Name</label>
+                <div class="position-relative has-icon-right">
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    formControlName="lastName"
+                    class="form-control input-shadow"
+                    placeholder="Enter Last Name"
+                    aria-invalid="false"
+                    [ngClass]="{ 'is-invalid': submitted && fval.lastName.errors }"
+                  />
+                  <div class="form-control-position">
+                    <i class="icon-user"></i>
+                  </div>
+                  <div
+                    *ngIf="submitted && fval.userName.errors"
+                    class="invalid-feedback"
+                  >
+                    <div *ngIf="fval.userName.errors.required">
+                      User Name is required and must be a valid name
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="userName" class="sr-only">Username</label>
+                <div class="position-relative has-icon-right">
+                  <input
+                    type="text"
+                    id="userName"
+                    name="userName"
+                    formControlName="userName"
+                    class="form-control input-shadow"
+                    placeholder="Enter Username"
+                    aria-invalid="false"
+                    [ngClass]="{ 'is-invalid': submitted && fval.userName.errors }"
+                  />
+                  <div class="form-control-position">
+                    <i class="icon-user"></i>
+                  </div>
+                  <div
+                    *ngIf="submitted && fval.userName.errors"
+                    class="invalid-feedback"
+                  >
+                    <div *ngIf="fval.userName.errors.required">
+                      User Name is required and must be a valid name
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="sr-only">email</label>
+                <div class="position-relative has-icon-right">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    formControlName="email"
+                    class="form-control input-shadow"
+                    placeholder="Enter email"
+                    aria-invalid="false"
+                    [ngClass]="{ 'is-invalid': submitted && fval.email.errors }"
+                  />
+                  <div class="form-control-position">
+                    <i class="zmdi zmdi-email"></i>
+                  </div>
+                  <div *ngIf="submitted && fval.email.errors" class="invalid-feedback">
+                    <div *ngIf="fval.email.errors.required">Email is required</div>
+                    <div *ngIf="fval.email.errors.email">Enter a valid email address</div>
+                </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="firstName" class="sr-only">First Name</label>
+                <div class="position-relative has-icon-right">
+                  <input
+                    type="text"
+                    id="phoneNumber"
+                    name="phoneNumber"
+                    formControlName="phoneNumber"
+                    class="form-control input-shadow"
+                    placeholder="Enter PhoneNumber"
+                    aria-invalid="false"
+                    [ngClass]="{ 'is-invalid': submitted && fval.phoneNumber.errors }"
+                  />
+                  <div class="form-control-position">
+                    <i class="icon-phone icons"></i>
+                  </div>
+                  <div *ngIf="submitted && fval.phoneNumber.errors" class="invalid-feedback">
+                    <div *ngIf="fval.phoneNumber.errors.required">
+                        Phone is required 
+                    </div>
+                </div>
+                </div>
+              </div>
+
+
+            <div class="form-group">
+              <label for="password" class="sr-only">Password</label>
+              <div class="position-relative has-icon-right">
+                <input
+                  type="password"
+                  id="password" 
+                  name="password" 
+                  formControlName="password" 
+                  class="form-control input-shadow"
+                  aria-invalid="false"
+                  placeholder="Enter Password"
+                  [ngClass]="{ 'is-invalid': submitted && fval.password.errors}"
+                />
+                <div class="form-control-position">
+                  <i class="icon-lock"></i>
+                </div>
+                <div *ngIf="submitted && fval.password.errors"class="invalid-feedback">
+                  <div *ngIf="fval.password.errors.required">
+                      Password is required.
+                  </div>
+                  <div *ngIf="fval.password.errors.minlength">Password must be at least 6 characters</div>
+                </div> 
+              </div>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword" class="sr-only">Password</label>
+                <div class="confirmPassword-relative has-icon-right">
+                  <input
+                    type="password"
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    formControlName="confirmPassword" 
+                    class="form-control input-shadow"
+                    aria-invalid="false"
+                    placeholder="Enter confirmPassword"
+                    [ngClass]="{ 'is-invalid': submitted && fval.confirmPassword.errors}"
+                  />
+                  <div class="form-control-position">
+                    <i class="icon-lock"></i>
+                  </div>
+                  <div *ngIf="submitted && fval.confirmPassword.errors"class="invalid-feedback">
+                    <div *ngIf="fval.password.errors.required">
+                       Connfirm Password is required.
+                    </div>
+                    <div *ngIf="fval.confirmPassword.errors.minlength">Password must be at least 6 characters</div>
+                  </div> 
+                </div>
+              </div>
+            <div class="form-row">
+              <div class="form-group col-6">
+                <div class="icheck-material-primary">
+                  <input type="checkbox" (change)="onCheckboxChange($event)" id="rememberme"  [checked]="checked" />
+                  <label for="rememberme">Remember me</label>
+                </div>
+              </div>
+              <div class="form-group col-6 text-right">
+                <a routerLink="/forgetpassword" routerLinkActive="active" class="card-link">Reset Password</a>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Sign In
+            </button>
+            <div class="text-center mt-3">Sign In With</div>
+  
+            <div class="form-row mt-4">
+              <div class="form-group mb-0 col-6">
+                <button
+                  type="button"
+                  disabled="disabled"
+                  class="btn bg-facebook text-white btn-block"
+                >
+                  <i class="fa fa-facebook-square"></i> Facebook
+                </button>
+              </div>
+              <div class="form-group mb-0 col-6 text-right">
+                <button type="button" disabled="disabled" class="btn bg-twitter text-white btn-block">
+                  <i class="fa fa-twitter-square"></i> Twitter
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="card-footer text-center py-3">
+        <p class="text-dark mb-0">
+          Do not have an account?
+          <a routerLink="/register" routerLinkActive="active" > Sign Up here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <!--wrapper-->
+  
