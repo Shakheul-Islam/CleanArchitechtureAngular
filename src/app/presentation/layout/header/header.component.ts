@@ -1,5 +1,9 @@
 import { Component, OnInit, Output, EventEmitter, Inject, HostListener, ViewChild, ElementRef, Renderer2 } from '@angular/core';
 import { WINDOW } from '../../common/windowshelper/windows.service';
+import { INavService } from 'src/app/application/iservices/inavservice/inav.service';
+import { AlertifyService } from 'src/app/application/common/alertifyjs/alertify.service';
+import { Router } from '@angular/router';
+import { IAuthService } from 'src/app/application/iservices/iauthservice/iauth.service';
 
 
 
@@ -22,7 +26,11 @@ export class HeaderComponent implements OnInit {
  @Output() notifySidebarToggledEvent: EventEmitter<boolean> = new EventEmitter<boolean>();
  
   constructor(@Inject(WINDOW) private window,
-  private renderer: Renderer2) {
+     public navServices: INavService,
+    private alertify: AlertifyService,
+    private router: Router,
+    private renderer: Renderer2,
+    private authservice: IAuthService) {
     this.onResize();
     if (this.screenWidth < 768) {
       this.collapseSidebar = true;
@@ -67,7 +75,9 @@ export class HeaderComponent implements OnInit {
   }
 
   logOut(){
-
+    this.authservice.removeTokens();
+    this.alertify.success('loged out');
+    this.router.navigate(['/login']);
   }
   
   // Windows width

@@ -3,7 +3,6 @@ import { Routes, RouterModule } from '@angular/router';
 import { ContentLayoutComponent } from './presentation/layout/content-layout/content-layout.component';
 
 
-
 const routes: Routes = [
   {
     path: '',

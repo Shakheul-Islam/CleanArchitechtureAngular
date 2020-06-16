@@ -26,6 +26,7 @@ export class AuthService extends IAuthService{
     super();
   }
   login(model: any) {
+    debugger;
     return this.http.post(this.baseUrl + 'login', model).pipe(
       map((response: any) => {
         this.userManager = response;
