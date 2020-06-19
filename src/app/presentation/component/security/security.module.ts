@@ -13,7 +13,7 @@ import { RoleListResolver } from '../../common/roleresolver/role-list.resolver';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { PresentationModule } from '../../presentation.module';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
-import {NgxPaginationModule} from 'ngx-pagination';
+import { NgxPaginationModule} from 'ngx-pagination';
 import { NgSelect2Module } from 'ng-select2';
 
 @NgModule({

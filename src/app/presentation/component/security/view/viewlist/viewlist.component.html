@@ -113,10 +113,13 @@
                                                             {{cccitem.active ?"Yes":"No" }}
                                                         </span>
                                                     </td>
-                                                    <div class="input-group">
-                                                        <a class='text-info pr-1' (click)="editView(cccitem)"><i class='fa fa-edit'></i></a>
-                                                        <a class='text-info' (click)="deleteView(cccitem.id)"><i class='fa fa-trash'></i></a>
-                                                    </div>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <a class='text-info pr-1' (click)="editView(cccitem)"><i class='fa fa-edit'></i></a>
+                                                            <a class='text-info' (click)="deleteView(cccitem.id)"><i class='fa fa-trash'></i></a>
+                                                        </div>
+                                                    </td>
+
                                                 </tr>
                                             </ng-container>
                                         </ng-container>
