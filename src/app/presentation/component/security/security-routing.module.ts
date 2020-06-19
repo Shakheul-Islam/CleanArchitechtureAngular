@@ -6,6 +6,7 @@ import { RolelistComponent } from './role/rolelist/rolelist.component';
 import { AccessPermissionComponent } from './access-permission/access-permission.component';
 import { RoleListResolver } from '../../common/roleresolver/role-list.resolver';
 import { AuthGuard } from '../../common/authguards/auth.guard';
+import { UserResolver } from '../../resolvers/users.resolver';
 
 
 const routes: Routes = [
@@ -24,7 +25,8 @@ const routes: Routes = [
       {
         path: 'user',
         component: UserlistComponent,
-        canActivate:[AuthGuard],   
+        canActivate:[AuthGuard], 
+        resolve:{users:UserResolver},  
         data: {
           title: 'User',
           breadcrumb: 'User'

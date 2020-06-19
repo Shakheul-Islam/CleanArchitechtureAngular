@@ -16,6 +16,9 @@ import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { ModalModule} from 'ngx-bootstrap/modal';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { JwtModule } from '@auth0/angular-jwt';
+import { IPreviousRouteService } from './application/iservices/irouteservice/ipreviousroute.service';
+import { PreviousRouteService } from './infrastructure/services/routeservice/previousroute.service';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 export function tokenGetter() {
   return localStorage.getItem('token');
@@ -35,6 +38,7 @@ export function tokenGetter() {
     NgbModule,
     ModalModule.forRoot(),
     PaginationModule.forRoot(),
+    BsDatepickerModule.forRoot(),
     JwtModule.forRoot({
       config: {
         tokenGetter,
@@ -48,6 +52,10 @@ export function tokenGetter() {
   providers: [
     WINDOW_PROVIDERS,
     SpinnerService,
+    {
+      provide: IPreviousRouteService,
+      useClass: PreviousRouteService
+    },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,

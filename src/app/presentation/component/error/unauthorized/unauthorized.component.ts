@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { IPreviousRouteService } from 'src/app/application/iservices/irouteservice/ipreviousroute.service';
 
 @Component({
   selector: 'app-unauthorized',
@@ -6,10 +7,16 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./unauthorized.component.css']
 })
 export class UnauthorizedComponent implements OnInit {
-
-  constructor() { }
+  public previousUrl: string;
+  public homeUrl:string;
+  constructor(
+    private previousRouteService: IPreviousRouteService
+  ) { }
 
   ngOnInit(): void {
+    this.previousUrl = this.previousRouteService.getPreviousUrl();
+    this.homeUrl ="/dashboard/default";
+    
   }
 
 }

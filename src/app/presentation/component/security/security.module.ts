@@ -15,6 +15,8 @@ import { PresentationModule } from '../../presentation.module';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
 import { NgxPaginationModule} from 'ngx-pagination';
 import { NgSelect2Module } from 'ng-select2';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { UserResolver } from '../../resolvers/users.resolver';
 
 @NgModule({
   declarations: [AccessPermissionComponent, RolelistComponent, RolecreateComponent, UserlistComponent, UsercreateComponent, ViewcreateComponent, ViewlistComponent],
@@ -25,6 +27,7 @@ import { NgSelect2Module } from 'ng-select2';
     SecurityRoutingModule,
     ModalModule.forRoot(),
     PaginationModule.forRoot(),
+    BsDatepickerModule.forRoot(),
     NgxPaginationModule,
   ],
   entryComponents: [
@@ -35,6 +38,7 @@ import { NgSelect2Module } from 'ng-select2';
   ],
   providers: [
     RoleListResolver,
+    UserResolver
   ],
 })
 export class SecurityModule { }

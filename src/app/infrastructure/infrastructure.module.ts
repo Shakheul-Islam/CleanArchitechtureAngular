@@ -18,6 +18,8 @@ import { IPersonalInfoService } from '../application/iservices/ipersonalinfoserv
 import { PersonalInfoService } from './services/personalinfoservice/personalinfo.service';
 import { IProfessionalInfoService } from '../application/iservices/iprofessionalinfoservice/iprofessionalinfo.service';
 import { ProfessionalInfoService } from './services/professionalinfoservice/professionalinfo.service';
+import { IPreviousRouteService } from '../application/iservices/irouteservice/ipreviousroute.service';
+import { PreviousRouteService } from './services/routeservice/previousroute.service';
 
 
 
@@ -35,7 +37,7 @@ import { ProfessionalInfoService } from './services/professionalinfoservice/prof
     {provide: IUserService, useClass: UserService},
     {provide: IAcademicInfoService, useClass: AcademicInfoService},
     {provide: IPersonalInfoService, useClass: PersonalInfoService},
-    {provide: IProfessionalInfoService, useClass: ProfessionalInfoService},
+    {provide: IProfessionalInfoService, useClass: ProfessionalInfoService}
   ]
 })
 export class InfrastructureModule { }
