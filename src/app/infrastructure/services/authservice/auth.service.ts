@@ -134,4 +134,9 @@ export class AuthService extends IAuthService{
     return;
   }
 
+  getProfileImage(){
+    return this.http.get(environment.apiUrl + 'user/getprofileimage');
+  }
+
+
 }

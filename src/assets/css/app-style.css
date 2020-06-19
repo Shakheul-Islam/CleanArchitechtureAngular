@@ -409,6 +409,7 @@ hr {
 
 /* Page Content Wrapper */
 .content-wrapper {
+    min-height: 100vh;
     margin-left: 240px;
 	padding-top: 70px;
 	padding-left: 10px;
@@ -5612,6 +5613,7 @@ table.grid td {
 }
 
 
+
 /* Responsive */
 
 @media only screen and (max-width: 1366px) {
@@ -5658,6 +5660,11 @@ table.grid td {
 	}
 
 }
+@media only screen and (max-width: 828px) {
+    .hide767{
+        display: none;
+    }
+}
 
 @media only screen and (max-width: 767px) {
   #sidebar-wrapper {
@@ -5675,6 +5682,7 @@ table.grid td {
     transition: all 0.2s ease;
 	box-shadow: none;
 }
+
 
 .toggle-menu i {
     line-height: 60px;

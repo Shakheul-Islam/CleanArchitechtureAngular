@@ -4,6 +4,8 @@ import { INavService } from 'src/app/application/iservices/inavservice/inav.serv
 import { AlertifyService } from 'src/app/application/common/alertifyjs/alertify.service';
 import { Router } from '@angular/router';
 import { IAuthService } from 'src/app/application/iservices/iauthservice/iauth.service';
+import { User } from 'src/app/domain/model/auth/usermanager';
+import { environment } from 'src/environments/environment';
 
 
 
@@ -18,15 +20,17 @@ export class HeaderComponent implements OnInit {
  public NotificationCollapsedState: boolean = false;
  public mailCollapsedState: boolean = false;
  public screenWidth: any;
-
+ public user: User;
+ public filebaseUrl:string =environment.fileUrl;
  @ViewChild('userButton') userButton: ElementRef;
  @ViewChild('notButton') notButton: ElementRef;
  @ViewChild('emailButton') emailButton: ElementRef;
 
  @Output() notifySidebarToggledEvent: EventEmitter<boolean> = new EventEmitter<boolean>();
+ @Output() notifyuserDetails: EventEmitter<User> = new EventEmitter<User>();
  
   constructor(@Inject(WINDOW) private window,
-     public navServices: INavService,
+    public navServices: INavService,
     private alertify: AlertifyService,
     private router: Router,
     private renderer: Renderer2,
@@ -50,6 +54,24 @@ export class HeaderComponent implements OnInit {
    }
 
   ngOnInit(): void {
+    this.user ={
+      userName :"",
+      email:"",
+      id:0,
+      profileImage:"",
+      phoneNumber:""
+    };
+    this.loadProfileImage();
+  }
+
+  loadProfileImage(){
+    this.authservice.getProfileImage().subscribe((data: User) => {
+      this.user = data;
+      this.notifyuserDetails.emit(data);
+      console.log(data);
+    }, error => {
+        console.log(error.error)
+    });
   }
 
   toggleSidebar(){

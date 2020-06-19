@@ -9,13 +9,32 @@ import { UserlistComponent } from './user/userlist/userlist.component';
 import { UsercreateComponent } from './user/usercreate/usercreate.component';
 import { ViewcreateComponent } from './view/viewcreate/viewcreate.component';
 import { ViewlistComponent } from './view/viewlist/viewlist.component';
-
+import { RoleListResolver } from '../../common/roleresolver/role-list.resolver';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { PresentationModule } from '../../presentation.module';
+import { PaginationModule } from 'ngx-bootstrap/pagination';
+import {NgxPaginationModule} from 'ngx-pagination';
+import { NgSelect2Module } from 'ng-select2';
 
 @NgModule({
   declarations: [AccessPermissionComponent, RolelistComponent, RolecreateComponent, UserlistComponent, UsercreateComponent, ViewcreateComponent, ViewlistComponent],
   imports: [
     CommonModule,
-    SecurityRoutingModule
-  ]
+    NgSelect2Module,
+    PresentationModule,
+    SecurityRoutingModule,
+    ModalModule.forRoot(),
+    PaginationModule.forRoot(),
+    NgxPaginationModule,
+  ],
+  entryComponents: [
+    ViewcreateComponent,
+    UsercreateComponent,
+    RolecreateComponent
+   
+  ],
+  providers: [
+    RoleListResolver,
+  ],
 })
 export class SecurityModule { }

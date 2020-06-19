@@ -1,1 +1,135 @@
-<p>viewlist works!</p>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        View List
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-1">
+                        <div class="col-md-12">
+                            <div class="float-md-right">
+                                <button type="button" class="btn btn-primary btn-sm" (click)="createView()">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="tree table table-bordered table-striped">
+                            <thead style="background-color: black;color: white;">
+                        <tr>
+                            <td style="width:10%">Order</td>
+                            <td style="width: 35%">View Title</td>
+                            <td style="width: 35%">Access URL</td>
+                            <td style="width:50px">IsMenu</td>
+                            <td style="width:50px">IsActive</td>
+                            <td style="width:80px">Action</td>
+                        </tr>
+                        </thead>
+                            <tbody>
+                                <ng-container *ngFor="let item of views">
+                                    <tr  class="treegrid-{{item.id}}">
+                                        <td>{{item.displayOrder}}</td>
+                                        <td>{{item.title}}</td>
+                                        <td>{{item.url}}</td>
+                                        <td>
+                                            <span [ngClass]="item.isMenuItem ?'badge badge-success' :'badge badge-warning'">
+                                                {{item.isMenuItem ?"Yes":"No" }}
+                                            </span>
+                                           
+                                        </td>
+                                        <td>
+                                            <span [ngClass]="item.active ?'badge badge-success' :'badge badge-warning'">
+                                                {{item.active ?"Yes":"No" }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="input-group">
+                                                <a class='text-info pr-1' (click)="editView(item)"><i class='fa fa-edit'></i></a>
+                                                <a class='text-info' (click)="deleteView(item.id)"><i class='fa fa-trash'></i></a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <ng-container *ngFor="let citem of item.childs">
+                                        <tr  class="treegrid-{{citem.id}} treegrid-parent-{{item.id}}">
+                                            <td>{{citem.displayOrder}}</td>
+                                            <td>{{citem.title}}</td>
+                                            <td>{{citem.url}}</td>
+                                            <td>
+                                                <span [ngClass]="citem.isMenuItem ?'badge badge-success' :'badge badge-warning'">
+                                                    {{citem.isMenuItem ?"Yes":"No" }}
+                                                </span>
+                                               
+                                            </td>
+                                            <td>
+                                                <span [ngClass]="citem.active ?'badge badge-success' :'badge badge-warning'">
+                                                    {{citem.active ?"Yes":"No" }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <a class='text-info pr-1' (click)="editView(citem)"><i class='fa fa-edit'></i></a>
+                                                    <a class='text-info' (click)="deleteView(citem.id)"><i class='fa fa-trash'></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <ng-container *ngFor="let ccitem of citem.childs">
+                                            <tr  class="treegrid-{{ccitem.id}} treegrid-parent-{{citem.id}}">
+                                                <td>{{ccitem.displayOrder}}</td>
+                                                <td>{{ccitem.title}}</td>
+                                                <td>{{ccitem.url}}</td>
+                                                <td>
+                                                    <span [ngClass]="ccitem.isMenuItem ?'badge badge-success' :'badge badge-warning'">
+                                                        {{ccitem.isMenuItem ?"Yes":"No" }}
+                                                    </span>
+                                                   
+                                                </td>
+                                                <td>
+                                                    <span [ngClass]="ccitem.active ?'badge badge-success' :'badge badge-warning'">
+                                                        {{ccitem.active ?"Yes":"No" }}
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div class="input-group">
+                                                        <a class='text-info pr-1' (click)="editView(ccitem)"><i class='fa fa-edit'></i></a>
+                                                        <a class='text-info' (click)="deleteView(ccitem.id)"><i class='fa fa-trash'></i></a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <ng-container *ngFor="let cccitem of ccitem.childs">
+                                                <tr  class="treegrid-{{cccitem.id}} treegrid-parent-{{ccitem.id}}">
+                                                    <td>{{cccitem.displayOrder}}</td>
+                                                    <td>{{cccitem.title}}</td>
+                                                    <td>{{cccitem.url}}</td>
+                                                    <td>
+                                                        <span [ngClass]="cccitem.isMenuItem ?'badge badge-success' :'badge badge-warning'">
+                                                            {{cccitem.isMenuItem ?"Yes":"No" }}
+                                                        </span>
+                                                       
+                                                    </td>
+                                                    <td>
+                                                        <span [ngClass]="cccitem.active ?'badge badge-success' :'badge badge-warning'">
+                                                            {{cccitem.active ?"Yes":"No" }}
+                                                        </span>
+                                                    </td>
+                                                    <div class="input-group">
+                                                        <a class='text-info pr-1' (click)="editView(cccitem)"><i class='fa fa-edit'></i></a>
+                                                        <a class='text-info' (click)="deleteView(cccitem.id)"><i class='fa fa-trash'></i></a>
+                                                    </div>
+                                                </tr>
+                                            </ng-container>
+                                        </ng-container>
+                                    </ng-container>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                        <ngx-spinner [name]="spinnerName" [fullScreen]="false" size="medium">
+                            <p class="loading">Loading...</p>
+                        </ngx-spinner>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

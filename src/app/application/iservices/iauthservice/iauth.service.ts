@@ -14,5 +14,6 @@ export abstract class IAuthService {
     abstract getRoles(): string[];
     abstract roleMatch(allowedRoles): boolean;
     abstract setDecodeToken():void;
+    abstract getProfileImage():Observable<Object>;
 
 }

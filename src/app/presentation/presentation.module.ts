@@ -17,14 +17,17 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
   declarations: [BreadcrumbComponent, FooterComponent, HeaderComponent, RightsidebarComponent, SidebarComponent, ContentLayoutComponent],
   imports: [
     CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
     NgxSpinnerModule,
     RouterModule,
     HttpClientModule,
-    FormsModule,
     RouterModule,
-    ReactiveFormsModule,
+   
   ],
   exports:[
+    FormsModule,
+    ReactiveFormsModule,
     BreadcrumbComponent, 
     FooterComponent, 
     HeaderComponent,
@@ -32,8 +35,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     SidebarComponent,
     RouterModule,
     HttpClientModule,
-    FormsModule,
-    ReactiveFormsModule,
     NgxSpinnerModule,
   ],
   providers: [
