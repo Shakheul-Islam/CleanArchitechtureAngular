@@ -27,6 +27,7 @@
               "src/assets/css/jquery-jvectormap-2.0.2.css",
               "src/assets/css/simplebar.css",
               "src/assets/css/bootstrap.min.css",
+              "node_modules/ngx-bootstrap/datepicker/bs-datepicker.css",
               "src/assets/css/animate.css",
               "src/assets/css/icons.css",
               "src/assets/css/sidebar-menu.css",

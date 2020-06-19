@@ -1,1 +1,162 @@
-<p>usercreate works!</p>
+<div class="modal-header">
+    <h5 class="modal-title f-w-600" id="exampleModalLabel">{{ title }}</h5>
+    <button type="button" class="close" aria-label="Close" (click)="bsModalRef.hide()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+    <form [formGroup]="userForm" id="userForm" class="needs-validation">
+        <div class="row">
+            <div class="col-md-6 col-12">
+                <input type="hidden" id="id" formControlName="id" />
+                <div class="form-group">
+                    <label for="firstName" class="label-title">First Name <span>*</span></label>
+
+                    <input type="text" [ngClass]="{'is-invalid': userForm.get('firstName').errors 
+        && (userForm.get('firstName').touched 
+        || userForm.get('firstName').dirty)}" id="firstName" formControlName="firstName" class="form-control"
+                        placeholder="" />
+                    <div class="invalid-feedback" *ngIf="userForm.get('firstName').hasError('required')">
+                        First name is required !
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="lastName" class="label-title">Last Name <span>*</span></label>
+                    <input type="text" [ngClass]="{'is-invalid': userForm.get('lastName').errors 
+        && (userForm.get('lastName').touched 
+        || userForm.get('lastName').dirty)}" id="lastName" formControlName="lastName" class="form-control"
+                        placeholder="" />
+                    <div class="invalid-feedback" *ngIf="userForm.get('lastName').hasError('required')">
+                        price is required !
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="userName" class="label-title">User Name <span>*</span></label>
+                    <input type="text" [ngClass]="{'is-invalid': userForm.get('userName').errors 
+        && (userForm.get('userName').touched 
+        || userForm.get('userName').dirty)}" id="userName" formControlName="userName" class="form-control"
+                        placeholder="" />
+                    <div class="invalid-feedback" *ngIf="userForm.get('userName').hasError('required')">
+                        User Name is required !
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="label-title">Email<span>*</span></label>
+                    <input type="email" class="form-control" [ngClass]="{'is-invalid': userForm.get('email').errors 
+                  && userForm.get('email').touched || userForm.get('email').dirty}" id="email" name="email"
+                        formControlName="email" placeholder="">
+                    <div *ngIf="userForm.get('email')?.errors" class="invalid-feedback">
+                        <div *ngIf="userForm.get('email')?.hasError('required')">Email is required</div>
+                        <div *ngIf="userForm.get('email')?.errors?.email">Enter a valid email address</div>
+                    </div>
+                </div>
+
+                <div class="form-group" *ngIf="userForm.get('id').value == 0">
+                    <label for="password" class="label-title">Password <span>*</span></label>
+                    <input type="password" [ngClass]="{'is-invalid': userForm.get('password').errors 
+        && (userForm.get('password').touched 
+        || userForm.get('password').dirty)}" id="password" formControlName="password" class="form-control"
+                        placeholder="" />
+                        <div *ngIf="userForm.get('password').errors "class="invalid-feedback">
+                            <div *ngIf="userForm.get('password').hasError('required')">
+                                Password is required.
+                            </div>
+                            <div *ngIf="userForm.get('password').hasError('minlength')">Password must be at least 6 characters</div>
+                        </div> 
+                </div>
+
+                <div class="form-group" *ngIf="userForm.get('id').value == 0">
+                    <label for="confirmPassword" class="label-title">confirmPassword <span>*</span></label>
+                    <input type="password" [ngClass]="{'is-invalid': userForm.get('confirmPassword').errors 
+        && (userForm.get('confirmPassword').touched 
+        || userForm.get('confirmPassword').dirty)}" id="confirmPassword" formControlName="confirmPassword" class="form-control"
+                        placeholder="" />
+                        <div *ngIf="userForm.get('confirmPassword').errors" class="invalid-feedback">
+                            <div *ngIf="userForm.get('confirmPassword').hasError('required')">
+                              Confirm password is required
+                            </div>
+                            <div *ngIf="userForm.get('confirmPassword').errors?.notEqual">
+                              Password Mismatch
+                            </div>
+                        </div>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label for="status" class="label-title">User Status<span>*</span></label>
+                    <select class='form-control' name="status" id="status" formControlName="status" [ngClass]="{'is-invalid': userForm.get('status').errors 
+                && (userForm.get('status').touched 
+                || userForm.get('status').dirty)}" (change)="OnChange($event)">
+                        <option *ngFor="let status of userstatuslist" [selected]="status.value === userForm.get('status').value"
+                            [value]="status.value">
+                            {{ status.text }}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback" *ngIf="userForm.get('status').hasError('required')">
+                        Status is required !
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="form-group row">
+                    <div class="col-md-8 col-12 text-left text-sm-left rolescroll">
+                        <fieldset>
+                            <legend>Role List</legend>
+                            <div *ngFor="let roles of rolelist">
+                                <div class="pretty p-svg p-curve">
+                                    <input type="checkbox" [value]="roles.id" (change)="onCheckboxChange($event)"  [checked]="selectedrole.includes(roles.id)" />
+                                    <!-- <input  type="checkbox"
+                                        (change)="changeModel($event, selectedrole, roles.id)"
+                                        [checked]="selectedrole.includes(roles.id)" [value]="roles.id" /> -->
+                                    <div class="state p-success">
+                                        <!-- svg path -->
+                                        <svg class="svg svg-icon" viewBox="0 0 20 20">
+                                            <path
+                                                d="M7.629,14.566c0.125,0.125,0.291,0.188,0.456,0.188c0.164,0,0.329-0.062,0.456-0.188l8.219-8.221c0.252-0.252,0.252-0.659,0-0.911c-0.252-0.252-0.659-0.252-0.911,0l-7.764,7.763L4.152,9.267c-0.252-0.251-0.66-0.251-0.911,0c-0.252,0.252-0.252,0.66,0,0.911L7.629,14.566z"
+                                                style="stroke: white;fill:white;"></path>
+                                        </svg>
+                                        <label>{{roles.name}}</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="invalid-feedback" *ngIf="this.userForm.controls['role'].errors?.required">
+                                Role is required, select atleast one role.
+                            </div>
+
+                        </fieldset>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-primary" [disabled]="!userForm.valid" (click)="onSubmit()"
+        form="userForm">Save</button>
+    <button class="btn btn-secondary" type="button" data-dismiss="modal" (click)="bsModalRef.hide()">Close</button>
+</div>
+
+
+
+
+
+
+
+<!-- <div class="row">
+    <div class="col-xs-12 col-12 col-md-4 form-group">
+      <input type="text"
+             placeholder="Datepicker"
+             class="form-control"
+             [bsValue]="bsValue"
+             bsDatepicker
+            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }">
+    </div>
+  </div> -->

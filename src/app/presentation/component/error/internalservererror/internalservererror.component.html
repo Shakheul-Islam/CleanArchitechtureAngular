@@ -10,8 +10,8 @@
                         <p class="error-message text-dark text-uppercase">Please try after some time</p>
                         
                         <div class="mt-4">
-                          <a href="index.html" class="btn btn-dark btn-round m-1">Go To Home </a>
-                          <a href="javascript:void();" class="btn btn-primary btn-round m-1">Previous Page </a>
+                          <a [routerLink]="homeUrl" routerLinkActive="active" class="btn btn-dark btn-round m-1">Go To Home </a>
+                          <a [routerLink]="previousUrl" routerLinkActive="active" class="btn btn-primary btn-round m-1">Previous Page </a>
                         </div>
 
                         <div class="mt-4">

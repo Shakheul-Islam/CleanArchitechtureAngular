@@ -69,3 +69,8 @@ export interface UserProfessionalInfo{
     joiningDate:string;
     endDate:string;
 }
+
+export class UserStatusType{
+    value:number;
+    text:string;
+}
