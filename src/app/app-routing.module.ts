@@ -3,7 +3,6 @@ import { Routes, RouterModule } from '@angular/router';
 import { ContentLayoutComponent } from './presentation/layout/content-layout/content-layout.component';
 
 
-
 const routes: Routes = [
   {
     path: '',
@@ -28,6 +27,10 @@ const routes: Routes = [
     children: [
       {
         path: 'dashboard',
+        data: {
+          title: 'Dashboard',
+          breadcrumb: 'Dashboard'
+        },
         loadChildren: () =>
           import('./presentation/component/dashboard/dashboard.module').then(
             m => m.DashboardModule
@@ -35,6 +38,10 @@ const routes: Routes = [
       },
       {
         path: 'security',
+        data: {
+          title: 'Security',
+          breadcrumb: 'Security'
+        },
         loadChildren: () =>
           import('./presentation/component/security/security.module').then(
             m => m.SecurityModule
@@ -49,6 +56,10 @@ const routes: Routes = [
   },
   {
     path: 'error',
+    data: {
+      title: 'Error',
+      breadcrumb: 'Error'
+    },
     loadChildren: () =>
       import('./presentation/component/error/error.module').then(m => m.ErrorModule)
   },

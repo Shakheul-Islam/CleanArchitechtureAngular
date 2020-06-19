@@ -17,6 +17,9 @@ import { ModalModule} from 'ngx-bootstrap/modal';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { JwtModule } from '@auth0/angular-jwt';
 
+export function tokenGetter() {
+  return localStorage.getItem('token');
+}
 @NgModule({
   declarations: [
     AppComponent
@@ -34,6 +37,7 @@ import { JwtModule } from '@auth0/angular-jwt';
     PaginationModule.forRoot(),
     JwtModule.forRoot({
       config: {
+        tokenGetter,
          whitelistedDomains: ['localhost:56343'],
          blacklistedRoutes: ['localhost:56343/api/auth']
       }

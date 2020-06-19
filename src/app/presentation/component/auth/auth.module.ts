@@ -8,9 +8,10 @@ import { ForgetpasswordComponent } from './forgetpassword/forgetpassword.compone
 import { VerifyemailComponent } from './verifyemail/verifyemail.component';
 import { ChangepasswordComponent } from './changepassword/changepassword.component';
 import { PresentationModule } from '../../presentation.module';
+import { ConfirmEqualValidatorDirective } from 'src/app/application/common/helpers/equality-check/equality-check-helper';
 
 @NgModule({
-  declarations: [LoginComponent, RegistrationComponent, ForgetpasswordComponent, VerifyemailComponent, ChangepasswordComponent],
+  declarations: [LoginComponent, RegistrationComponent, ForgetpasswordComponent, VerifyemailComponent, ChangepasswordComponent,ConfirmEqualValidatorDirective],
   imports: [
     CommonModule,
     AuthRoutingModule,

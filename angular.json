@@ -31,9 +31,17 @@
               "src/assets/css/icons.css",
               "src/assets/css/sidebar-menu.css",
               "src/assets/css/app-style.css",
+              "node_modules/pretty-checkbox/dist/pretty-checkbox.min.css",
+              "node_modules/select2/dist/css/select2.min.css",  
+              "node_modules/jquery-treegrid/css/jquery.treegrid.css", 
               "src/styles.css"
             ],
-            "scripts": []
+            "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/popper.js/dist/popper.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.min.js",
+              "node_modules/select2/dist/js/select2.min.js"
+            ]
           },
           "configurations": {
             "production": {

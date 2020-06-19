@@ -44,6 +44,7 @@ export class LoginComponent implements OnInit {
   }
 
   login() {
+    debugger;
     this.submitted = true;
     if (this.loginForm.invalid) {
       return;
@@ -54,6 +55,7 @@ export class LoginComponent implements OnInit {
         this.alertify.success('Login successfully!');
       },
       error => {
+        console.log(error);
         this.alertify.error('Failed to login!');
         this.spinner.hideSpinner();
       },

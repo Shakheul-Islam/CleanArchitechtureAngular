@@ -7,16 +7,28 @@ import { InternalservererrorComponent } from './internalservererror/internalserv
 const routes: Routes = [
   {
     path:'unauthorized',
-    component:UnauthorizedComponent
+    component:UnauthorizedComponent,
+    data: {
+      title: 'Unauthorized',
+      breadcrumb: 'Unauthorized'
+    },
   },
   {
     path:'accessdenied',
-    component:AccessdeniedComponent
+    component:AccessdeniedComponent,
+    data: {
+      title: 'Access Denied',
+      breadcrumb: 'Access Denied'
+    },
 
   },
   {
     path:'internalservererror',
-    component:InternalservererrorComponent
+    component:InternalservererrorComponent,
+    data: {
+      title: 'Server Error',
+      breadcrumb: 'Internal Server Error'
+    },
   }
 ];
 

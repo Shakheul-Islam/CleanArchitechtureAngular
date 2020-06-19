@@ -7,7 +7,6 @@ import { VerifyemailComponent } from './verifyemail/verifyemail.component';
 import { ChangepasswordComponent } from './changepassword/changepassword.component';
 
 
-
 const routes: Routes = [
   {
     path:'login',

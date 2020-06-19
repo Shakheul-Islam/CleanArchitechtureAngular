@@ -1,1 +1,299 @@
-<p>access-permission works!</p>
+<div class="container-fluid">
+    <div class="card">
+      <div class="card-header">
+        <div class="d-flex align-items-center">
+          <h5 class="mr-auto">Role List</h5>
+          <div class="btn-group" role="group">
+            <button class="btn btn-secondary"><i class="zmdi zmdi-print"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <select class='form-control' (change)="OnChange($event)">
+                        <option value="-1" selected="selected">Select A Role..</option>
+                        <option *ngFor="let role of rolelist" [value]="role.id" title="{{role.name}}">
+                            {{ role.name }}
+                        </option>
+                </select>
+            </div>
+            <ngx-spinner [name]="ddlspinnerName" [fullScreen]="false" size="medium">
+                <p class="loading">Loading...</p>
+            </ngx-spinner>
+        </div>
+        <ng-container  *ngIf="showViewListStatus">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table class="tree table table-bordered">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th rowspan="2" style="width:120px;">Order</th>
+                                    <th rowspan="2">View Title</th>
+                                    <th rowspan="2" style="width:50px; text-align:center;">Menu</th>
+                                    <th rowspan="2" style="width:50px; text-align:center;">Active</th>
+                                    <th colspan="5" class="text-center">{{roleName}} Permission</th>
+                                </tr>
+                                <tr>
+                                    <th style="text-align:center;">Read</th>
+                                    <th style="text-align: center;">Create</th>
+                                    <th style="text-align: center;">Update</th>
+                                    <th style="text-align: center;">Delete</th>
+                                    <th style="text-align: center;">All</th>
+                    
+                                </tr>
+                        </thead>
+                            <tbody>
+                                <ng-container *ngFor="let item of accessPermissionVM, let i = index;">
+                                    <tr  class="treegrid-{{item.authViewId}}">
+                                        <td>{{item.displayOrder}}</td>
+                                        <td>{{item.title}}</td>
+                                        <td>
+                                            <span [ngClass]="item.isMenuItem ?'badge badge-success' :'badge badge-warning'">
+                                                {{item.isMenuItem ?"Yes":"No" }}
+                                            </span>
+                                           
+                                        </td>
+                                        <td>
+                                            <span [ngClass]="item.active ?'badge badge-success' :'badge badge-warning'">
+                                                {{item.active ?"Yes":"No" }}
+                                            </span>
+                                        </td>
+                                        
+                                        <td>
+                                            <div class="pretty p-default p-curve">
+                                                <input type="checkbox" class="permission-chk chk-{{item.viewAccessId}}"  [checked]=" item.canRead ? 'checked':''" (change)="checkChange($event,item,1)"/>
+                                                <div class="state p-primary-o">
+                                                    <label>CanRead</label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="pretty p-default p-curve">
+                                                <input type="checkbox" class="permission-chk chk-{{item.viewAccessId}}"  [checked]=" item.canCreate ? 'checked':''" (change)="checkChange($event,item,2)"/>
+                                                <div class="state p-primary-o">
+                                                    <label>CanCreate</label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="pretty p-default p-curve">
+                                                <input type="checkbox" class="permission-chk chk-{{item.viewAccessId}}"  [checked]=" item.canUpdate ? 'checked':''" (change)="checkChange($event,item,3)"/>
+                                                <div class="state p-primary-o">
+                                                    <label>CanUpdate</label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="pretty p-default p-curve">
+                                                <input type="checkbox" class="permission-chk chk-{{item.viewAccessId}}"  [checked]=" item.canDelete ? 'checked':''" (change)="checkChange($event,item,4)"/>
+                                                <div class="state p-primary-o">
+                                                    <label>CanDelete</label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="pretty p-default p-curve">
+                                                <input type="checkbox" class="all-chk all-{{item.viewAccessId}}" 
+                                                 [checked]="item.canRead && item.canCreate && item.canUpdate && item.canDelete ? 'checked':''" (change)="checkChangeAll($event,item,5)"/>
+                                                <div class="state p-primary-o">
+                                                    <label>All</label>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                    </tr>
+                                    <ng-container *ngFor="let citem of item.childs">
+                                        <tr  class="treegrid-{{citem.authViewId}} treegrid-parent-{{item.authViewId}}">
+                                            <td>{{citem.displayOrder}}</td>
+                                            <td>{{citem.title}}</td>
+                                            <td>
+                                                <span [ngClass]="citem.isMenuItem ?'badge badge-success' :'badge badge-warning'">
+                                                    {{citem.isMenuItem ?"Yes":"No" }}
+                                                </span>
+                                               
+                                            </td>
+                                            <td>
+                                                <span [ngClass]="citem.active ?'badge badge-success' :'badge badge-warning'">
+                                                    {{citem.active ?"Yes":"No" }}
+                                                </span>
+                                            </td>
+                                            
+                                            <td>
+                                                <div class="pretty p-default p-curve">
+                                                    <input type="checkbox" class="permission-chk chk-{{citem.viewAccessId}}"  [checked]=" citem.canRead ? 'checked':''" (change)="checkChange($event,citem,1)"/>
+                                                    <div class="state p-primary-o">
+                                                        <label>CanRead</label>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="pretty p-default p-curve">
+                                                    <input type="checkbox" class="permission-chk chk-{{citem.viewAccessId}}"  [checked]=" citem.canCreate ? 'checked':''" (change)="checkChange($event,citem,2)"/>
+                                                    <div class="state p-primary-o">
+                                                        <label>CanCreate</label>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="pretty p-default p-curve">
+                                                    <input type="checkbox" class="permission-chk chk-{{citem.viewAccessId}}"  [checked]=" citem.canUpdate ? 'checked':''" (change)="checkChange($event,citem,3)"/>
+                                                    <div class="state p-primary-o">
+                                                        <label>CanUpdate</label>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="pretty p-default p-curve">
+                                                    <input type="checkbox" class="permission-chk chk-{{citem.viewAccessId}}"  [checked]=" citem.canDelete ? 'checked':''" (change)="checkChange($event,citem,4)"/>
+                                                    <div class="state p-primary-o">
+                                                        <label>CanDelete</label>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="pretty p-default p-curve">
+                                                    <input type="checkbox" class="all-chk all-{{citem.viewAccessId}}" 
+                                                     [checked]="citem.canRead && citem.canCreate && citem.canUpdate && citem.canDelete ? 'checked':''" (change)="checkChangeAll($event,citem,5)"/>
+                                                    <div class="state p-primary-o">
+                                                        <label>All</label>
+                                                    </div>
+                                                </div>
+                                            </td>    
+                                        </tr>
+                                        <ng-container *ngFor="let ccitem of citem.childs">
+                                            <tr  class="treegrid-{{ccitem.authViewId}} treegrid-parent-{{citem.authViewId}}">
+                                                <td>{{ccitem.displayOrder}}</td>
+                                                <td>{{ccitem.title}}</td>
+                                                <td>
+                                                    <span [ngClass]="ccitem.isMenuItem ?'badge badge-success' :'badge badge-warning'">
+                                                        {{ccitem.isMenuItem ?"Yes":"No" }}
+                                                    </span>
+                                                   
+                                                </td>
+                                                <td>
+                                                    <span [ngClass]="ccitem.active ?'badge badge-success' :'badge badge-warning'">
+                                                        {{ccitem.active ?"Yes":"No" }}
+                                                    </span>
+                                                </td>
+                                                
+                                                <td>
+                                                    <div class="pretty p-default p-curve">
+                                                        <input type="checkbox" class="permission-chk chk-{{ccitem.viewAccessId}}"  [checked]=" ccitem.canRead ? 'checked':''" (change)="checkChange($event,ccitem,1)"/>
+                                                        <div class="state p-primary-o">
+                                                            <label>CanRead</label>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="pretty p-default p-curve">
+                                                        <input type="checkbox" class="permission-chk chk-{{ccitem.viewAccessId}}"  [checked]=" ccitem.canCreate ? 'checked':''" (change)="checkChange($event,ccitem,2)"/>
+                                                        <div class="state p-primary-o">
+                                                            <label>CanCreate</label>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="pretty p-default p-curve">
+                                                        <input type="checkbox" class="permission-chk chk-{{ccitem.viewAccessId}}"  [checked]=" ccitem.canUpdate ? 'checked':''" (change)="checkChange($event,ccitem,3)"/>
+                                                        <div class="state p-primary-o">
+                                                            <label>CanUpdate</label>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="pretty p-default p-curve">
+                                                        <input type="checkbox" class="permission-chk chk-{{ccitem.viewAccessId}}"  [checked]=" ccitem.canDelete ? 'checked':''" (change)="checkChange($event,ccitem,4)"/>
+                                                        <div class="state p-primary-o">
+                                                            <label>CanDelete</label>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="pretty p-default p-curve">
+                                                        <input type="checkbox" class="all-chk all-{{ccitem.viewAccessId}}" 
+                                                         [checked]="ccitem.canRead && ccitem.canCreate && ccitem.canUpdate && ccitem.canDelete ? 'checked':''" (change)="checkChangeAll($event,ccitem,5)"/>
+                                                        <div class="state p-primary-o">
+                                                            <label>All</label>
+                                                        </div>
+                                                    </div>
+                                                </td> 
+                                            </tr>
+                                            <ng-container *ngFor="let cccitem of ccitem.childs">
+                                                <tr  class="treegrid-{{cccitem.authViewId}} treegrid-parent-{{ccitem.authViewId}}">
+                                                    <td>{{cccitem.displayOrder}}</td>
+                                                    <td>{{cccitem.title}}</td>
+                                                    <td>
+                                                        <span [ngClass]="cccitem.isMenuItem ?'badge badge-success' :'badge badge-warning'">
+                                                            {{cccitem.isMenuItem ?"Yes":"No" }}
+                                                        </span>
+                                                       
+                                                    </td>
+                                                    <td>
+                                                        <span [ngClass]="cccitem.active ?'badge badge-success' :'badge badge-warning'">
+                                                            {{cccitem.active ?"Yes":"No" }}
+                                                        </span>
+                                                    </td>
+                                                    
+                                                    <td>
+                                                        <div class="pretty p-default p-curve">
+                                                            <input type="checkbox" class="permission-chk chk-{{cccitem.viewAccessId}}"  [checked]=" cccitem.canRead ? 'checked':''" (change)="checkChange($event,cccitem,1)"/>
+                                                            <div class="state p-primary-o">
+                                                                <label>CanRead</label>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="pretty p-default p-curve">
+                                                            <input type="checkbox" class="permission-chk chk-{{cccitem.viewAccessId}}"  [checked]=" cccitem.canCreate ? 'checked':''" (change)="checkChange($event,cccitem,2)"/>
+                                                            <div class="state p-primary-o">
+                                                                <label>CanCreate</label>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="pretty p-default p-curve">
+                                                            <input type="checkbox" class="permission-chk chk-{{cccitem.viewAccessId}}"  [checked]=" cccitem.canUpdate ? 'checked':''" (change)="checkChange($event,cccitem,3)"/>
+                                                            <div class="state p-primary-o">
+                                                                <label>CanUpdate</label>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="pretty p-default p-curve">
+                                                            <input type="checkbox" class="permission-chk chk-{{cccitem.viewAccessId}}"  [checked]=" cccitem.canDelete ? 'checked':''" (change)="checkChange($event,cccitem,4)"/>
+                                                            <div class="state p-primary-o">
+                                                                <label>CanDelete</label>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="pretty p-default p-curve">
+                                                            <input type="checkbox" class="all-chk all-{{cccitem.viewAccessId}}" 
+                                                             [checked]="cccitem.canRead && cccitem.canCreate && cccitem.canUpdate && cccitem.canDelete ? 'checked':''" (change)="checkChangeAll($event,cccitem,5)"/>
+                                                            <div class="state p-primary-o">
+                                                                <label>All</label>
+                                                            </div>
+                                                        </div>
+                                                    </td> 
+                                                </tr>
+                                            </ng-container>
+                                        </ng-container>
+                                    </ng-container>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                        <ngx-spinner [name]="spinnerName" [fullScreen]="false" size="medium">
+                            <p class="loading">Loading...</p>
+                        </ngx-spinner>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+      </div>
+      <!-- <ngx-spinner [name]="spinnerName" [fullScreen]="false" size="medium">
+          <p class="loading">Loading...</p>
+        </ngx-spinner> -->
+    </div>
+  </div>

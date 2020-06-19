@@ -11,6 +11,7 @@ import { Validator, NG_VALIDATORS, AbstractControl } from '@angular/forms';
 })
 
 export class ConfirmEqualValidatorDirective implements Validator {
+    debugger;
     @Input() appConfirmEqualValidator: string;
 
     validate(control: AbstractControl):{[key:string]: any} |null {

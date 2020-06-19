@@ -125,16 +125,16 @@
        </li>
        <li class="nav-item" [ngClass]="{'show':userinfostate }">
          <a #userButton class="nav-link dropdown-toggle dropdown-toggle-nocaret" data-toggle="dropdown" [attr.aria-expanded]="userinfostate" (click)="collapseUserInfo()">
-           <span class="user-profile"><img src="assets/images/avatars/avatar-13.png" class="img-circle" alt="user avatar"></span>
+           <span class="user-profile"><img src="{{filebaseUrl+user.profileImage}}" class="img-circle" alt=""></span>
          </a>
          <ul class="dropdown-menu dropdown-menu-right" [ngClass]="{'show':userinfostate }">
           <li class="dropdown-item user-details">
            <a href="javaScript:void();">
               <div class="media">
-                <div class="avatar"><img class="align-self-start mr-3" src="assets/images/avatars/avatar-13.png" alt="user avatar"></div>
+                <div class="avatar"><img class="align-self-start mr-3" src="{{filebaseUrl+user.profileImage}}" alt=""></div>
                <div class="media-body">
-               <h6 class="mt-2 user-title">Sarajhon Mccoy</h6>
-               <p class="user-subtitle">mccoy@example.com</p>
+               <h6 class="mt-2 user-title">{{user.userName}}</h6>
+               <p class="user-subtitle">{{user.email}}</p>
                </div>
               </div>
              </a>

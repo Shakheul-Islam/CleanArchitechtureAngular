@@ -1,1 +1,154 @@
-<p>viewcreate works!</p>
+<div class="modal-header">
+    <h5 class="modal-title f-w-600" id="exampleModalLabel">{{ title }}</h5>
+    <button type="button" class="close" aria-label="Close" (click)="bsModalRef.hide()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+    <form [formGroup]="viewForm" id="viewForm" class="needs-validation">
+        <div class="row">
+            <div class="col-md-12 col-12">
+                <input type="hidden" id="id" formControlName="id" [value]="viewForm.get('id').value" />
+                <div class="row mb-2">
+                    <label for="parentId" class="col-md-3 label-control col-sm-12">Parent View<span>*</span></label>
+                    <div class="col-md-9 col-sm-12">
+                        <ng-select2 name="parentId" id="parentId" formControlName="parentId" [data]="authviewddllist"
+                         (valueChanged)="OnParentChange($event)"
+                         [width]="width"
+                          placeholder="Select Parent View.."
+                         >
+                        </ng-select2>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <label for="url" class="col-md-3 label-control">Child View<span>*</span></label>
+                    <div class="col-md-8">
+                        <ng-select2 [data]="viewAction" name="url" id="url" formControlName="url"
+                        (valueChanged)="OnChildChange($event)"
+                         [width]="width"
+                         placeholder="Select Child View..">
+                        </ng-select2>
+                    </div>
+                    <div class="col-md-1 col-sm-2 col-xs-3">
+                        <button class="btn btn-primary" type="button" (click)="ShowField()"><i class="zmdi zmdi-plus"></i></button>
+                    </div>
+                </div>
+            
+                    <ng-container *ngIf="showStatus" >
+                        <div class="row mb-2">
+                            <div class="col-md-9 offset-md-3">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Add Child URL" [(ngModel)]="text" [ngModelOptions]="{standalone: true}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="button" (click)="AddUrl()"><i class="zmdi zmdi-check"></i></button>
+                                        <button class="btn btn-danger" type="button" (click)="HideField()"><i class="zmdi zmdi-close"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>  
+                    </ng-container>
+     
+                <div class="row mb-2">
+                    <label class="col-md-3 label-control" for="title">View title<span>*</span></label>
+                    <div class="col-md-9">
+                        <input type="text" id="title" title="title" formControlName="title" class="form-control"
+                            type="text" [ngClass]="{'is-invalid': viewForm.get('title').errors 
+        && (viewForm.get('title').touched 
+        || viewForm.get('title').dirty)}" placeholder="View title">
+                        <div class="invalid-feedback" *ngIf="viewForm.get('title').hasError('required')">
+                            View title is required !
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row mb-2">
+                    <label class="col-md-3 label-control" for="iconClass">Icon Class<span>*</span></label>
+                    <div class="col-md-9">
+                        <input type="text" id="iconClass" title="iconClass" formControlName="iconClass"
+                            class="form-control" type="text" placeholder="Icon Class">
+                    </div>
+                </div>
+
+                
+                <div class="row mb-">
+                    <label class="col-md-3 label-control" for="title">Menu Item<span>*</span></label>
+                    <div class="col-md-9">
+                        <div class="pretty p-default p-curve">
+                            <input type="radio" name="isMenuItem" [checked]="viewForm.get('isMenuItem').value ? 'checked':''" (click)="setMenuItemYes()"/>
+                            <div class="state  p-success-o">
+                                <label>Yes</label>
+                            </div>
+                        </div>
+                    
+                        <div class="pretty p-default p-curve">
+                            <input type="radio" name="isMenuItem"  [checked]="viewForm.get('isMenuItem').value ? '':'checked'"  (click)="setMenuItemNo()"/>
+                            <div class="state p-danger-o">
+                                <label>No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="row mb-3">
+                    <label class="col-md-3 label-control" for="title">Active<span>*</span></label>
+                    <div class="col-md-9">
+                        <div class="pretty p-default p-curve">
+                            <input type="radio" name="active" [checked]="viewForm.get('active').value ? 'checked':''"  (click)="setActiveYes()"/>
+                            <div class="state p-success-o">
+                                <label>Yes</label>
+                            </div>
+                        </div>
+                    
+                        <div class="pretty p-default p-curve">
+                            <input type="radio" name="active" [checked]="viewForm.get('active').value ? '':'checked'"  (click)="setActiveNo()"/>
+                            <div class="state p-danger-o ">
+                                <label>No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+               
+
+               <div class="row mb-2">
+                <label class="col-md-3 label-control" for="type">URL Type<span>*</span></label>
+                <div class="col-md-9">
+                    <select class='form-control' id="type" title="type" formControlName="type"
+                    [ngClass]="{'is-invalid': viewForm.get('type').errors 
+        && (viewForm.get('type').touched 
+        || viewForm.get('type').dirty)}" 
+                    (change)="OnChange($event)" aria-placeholder="Select a type!!">
+                        <option *ngFor="let url of urlType" [value]="url.value">
+                            {{ url.text }}
+                    </option>
+                </select>
+                <div class="invalid-feedback" *ngIf="viewForm.get('type').hasError('required')">
+                   Url type is required!!
+                </div>
+                </div>
+               </div>
+
+                <div class="row mb-2">
+                    <label class="col-md-3 label-control" for="displayOrder">Display Order<span>*</span></label>
+                    <div class="col-md-9">
+                        <input type="text" id="displayOrder" title="displayOrder" formControlName="displayOrder"
+                            class="form-control" type="text" placeholder="Icon Class">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-primary"   (click)="onSubmit()"
+        form="viewForm">Save</button>
+    <button class="btn btn-secondary" type="button" data-dismiss="modal" (click)="bsModalRef.hide()">Close</button>
+</div>
+
+
+

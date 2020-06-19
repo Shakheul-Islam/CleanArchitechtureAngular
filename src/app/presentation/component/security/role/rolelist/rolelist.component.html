@@ -1,1 +1,87 @@
-<p>rolelist works!</p>
+<div class="container-fluid">
+    <div class="card">
+      <div class="card-header">
+        <div class="d-flex align-items-center">
+          <h5 class="mr-auto">Role List</h5>
+          <div class="btn-group" role="group">
+            <button class="btn btn-secondary" (click)="createRole()">Create Role</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row table-center">
+            <div class="col-md-12">
+          <div class="table-responsive">
+  
+            <div class="container-fluid mb-2">
+              <div class="row align-items-center">
+                  <div class="col-md-10 col-sm-12 mb-1">
+                    <form class="form-inline" #form="ngForm" (ngSubmit)="loadRole()"  novalidate>
+                      <div class="form-group">
+                        <input type="text" id="roleName" name="roleName" [(ngModel)]="roleName" (keyup)="onKey($event)" class="form-control ml-1" placeholder="Enter Role Name">
+                      </div>
+          
+                      <button type="submit" class="btn btn-primary" style="margin-left:10px"><i class="fa fa-search"></i></button>
+                      <button type="button" (click)="resetFilters()" class="btn btn-info" style="margin-left:10px"><i class="fa fa-times" aria-hidden="true"></i></button>
+          
+                    </form>
+                  </div>
+                  <div class="col-md-2 col-sm-12 float-md-right">
+                        <div class="form-group">
+                          <select class="form-control" name="pageSize" id="pageSize" [(ngModel)]="pageSize" (change)="OnChange($event)">
+                              <option *ngFor="let size of pageSizeParams" [value]="size">
+                                  {{ size}}
+                              </option>
+                          </select>
+                      </div>
+                  </div>
+              </div>
+          </div>
+            <table class="table table-bordered">
+              <thead class="table-dark">
+                <tr>
+                  <th>#</th>
+                  <th> Role Name <span class="sort-icon"></span></th>
+                  <th style="width: 20%;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="roles?.length <= 0">
+                  <td colspan="8" class="text-center">no data found</td>
+                </tr>
+                <tr *ngFor="let role of roles, let i = index;">
+                  <td> {{ pagination.itemsPerPage * (pagination.currentPage - 1) + (i+1) }}</td>
+                  <td>{{role.name}}</td>
+                  <td>
+                    <a class="text-info mr-1" (click)="editRole(role)"><i class="fa fa-edit"></i></a> 
+                    <a class="text-danger" (click)="deleteRole(role.id)"><i class="fa fa-trash"></i></a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+            </div>
+
+          <div class="container-fluid mb-2 mt-1">
+            <div class="row align-items-center">
+                <div class="col-md-4 col-sm-12">
+                <h6>Showing {{pagination.currentPage}} to {{pagination.totalPages}} of {{pagination.totalItems}} entries </h6>
+                </div>
+                <div class="col-md-8 col-sm-12">
+                  <div class="float-md-right">
+                    <pagination [boundaryLinks]="true" [totalItems]="pagination.totalItems"
+                    [itemsPerPage]="pagination.itemsPerPage" [(ngModel)]="pagination.currentPage"
+                    (pageChanged)="pageChanged($event)" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;"
+                    lastText="&raquo;">
+                  </pagination>
+                  </div>
+                </div>
+            </div>
+        </div>
+        </div>
+      </div>
+      <!-- <ngx-spinner [name]="spinnerName" [fullScreen]="false" size="medium">
+          <p class="loading">Loading...</p>
+        </ngx-spinner> -->
+    </div>
+  </div>

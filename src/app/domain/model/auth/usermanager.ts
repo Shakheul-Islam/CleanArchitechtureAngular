@@ -3,6 +3,7 @@ export interface User {
 	userName: string;
 	email: string;
 	phoneNumber?: any;
+	profileImage:string;
 }
 
 export interface MenuAccessList {
